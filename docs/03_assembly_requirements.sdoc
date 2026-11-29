@@ -1,0 +1,140 @@
+[DOCUMENT]
+TITLE: Adept Ascension — Assembly Requirements Specification
+UID: DOC-AA-ASSY
+VERSION: 0.1.0
+CLASSIFICATION: Phase 2 Baseline
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: SECTION
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: LEVEL
+    TYPE: String
+    REQUIRED: False
+  - TITLE: PREFIX
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+- TAG: TEXT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(Draft, In Review, Approved, Deprecated)
+    REQUIRED: True
+  - TITLE: ALLOCATION
+    TYPE: MultipleChoice(Traction Machine Assembly, Drive Inverter Assembly, Car Door Operator Assembly, Cab Enclosure Assembly)
+    REQUIRED: True
+  - TITLE: VERIFICATION_METHOD
+    TYPE: SingleChoice(Test, Analysis, Inspection, Demonstration)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: RATIONALE
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+
+[[SECTION]]
+TITLE: Traction Machine and Brake Assembly
+
+[REQUIREMENT]
+UID: AA-ASY-TM-001
+STATUS: Approved
+ALLOCATION: Traction Machine Assembly
+VERIFICATION_METHOD: Test
+TITLE: Motor Winding Insulation and Thermal Rating
+STATEMENT: >>>
+The traction motor stator windings shall meet NEMA Class H insulation standards (180 °C maximum hotspot temperature) and include embedded PT100 thermistors in each phase winding.
+<<<
+RATIONALE: >>>
+Prevents insulation degradation during sustained 60% duty-cycle operation and enables real-time thermal derating.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SUB-HD-001
+
+[REQUIREMENT]
+UID: AA-ASY-TM-002
+STATUS: Approved
+ALLOCATION: Traction Machine Assembly
+VERIFICATION_METHOD: Test
+TITLE: Dual-Caliper Electromechanical Disc Brake Torque
+STATEMENT: >>>
+Each independent brake caliper assembly on the traction sheave drum shall independently hold 125% of rated load at standstill without slip, with mechanical actuation response time less than 80 ms upon coil de-energization.
+<<<
+RATIONALE: >>>
+Satisfies redundant braking and rapid fault-arrest requirements when the safety chain opens.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-302
+- TYPE: Parent
+  VALUE: AA-SUB-DS-001
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Drive Inverter Assembly
+
+[REQUIREMENT]
+UID: AA-ASY-DI-001
+STATUS: Approved
+ALLOCATION: Drive Inverter Assembly
+VERIFICATION_METHOD: Test
+TITLE: High-Resolution Sin/Cos Encoder Interface
+STATEMENT: >>>
+The drive inverter control board shall sample motor shaft position from a 2048-PPR Sin/Cos absolute encoder at a minimum loop rate of 10 kHz.
+<<<
+RATIONALE: >>>
+High-resolution shaft feedback is necessary to prevent low-speed torque ripple and maintain velocity tracking within 0.015 m/s.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SUB-HD-002
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Car Door Operator Assembly
+
+[REQUIREMENT]
+UID: AA-ASY-DO-001
+STATUS: Draft
+ALLOCATION: Car Door Operator Assembly
+VERIFICATION_METHOD: Test
+TITLE: Center-Opening Door Closing Kinetic Energy Limit
+STATEMENT: >>>
+The closed-loop brushless DC door operator shall limit the kinetic energy of the coupled car and hoistway door panels to no more than 10 J during normal closing and 3.5 J when the infrared light curtain is obstructed.
+<<<
+RATIONALE: >>>
+Protects passengers from impact injury while maintaining fast door dwell times for dispatch throughput.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-002
+- TYPE: Parent
+  VALUE: AA-SYS-302
+
+[[/SECTION]]

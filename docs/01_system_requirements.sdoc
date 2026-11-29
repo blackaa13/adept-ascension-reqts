@@ -1,0 +1,181 @@
+[DOCUMENT]
+TITLE: Adept Ascension - System Requirements
+UID: DOC-AA-SYS
+VERSION: 0.1.0
+CLASSIFICATION: Phase 2 Baseline
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: SECTION
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: LEVEL
+    TYPE: String
+    REQUIRED: False
+  - TITLE: PREFIX
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+- TAG: TEXT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(Draft, In Review, Approved, Deprecated)
+    REQUIRED: True
+  - TITLE: ALLOCATION
+    TYPE: MultipleChoice(System, Hoist and Drive, Control and Compute, Door and Safety, Mechanical)
+    REQUIRED: True
+  - TITLE: VERIFICATION_METHOD
+    TYPE: SingleChoice(Test, Analysis, Inspection, Demonstration)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: RATIONALE
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+
+[[SECTION]]
+TITLE: System Size
+
+[[/SECTION]]
+
+[REQUIREMENT]
+UID: AA-SYS-SS-001
+STATUS: Approved
+ALLOCATION: System
+VERIFICATION_METHOD: Analysis
+TITLE: Elevator Cab Sizes
+STATEMENT: >>>
+The Adept Ascension system shall be designed to utilize cabs of standard passenger elevator dimensions
+<<<
+RATIONALE: >>>
+Commonality and compliance with standards
+<<<
+
+[[SECTION]]
+TITLE: Ride Quality and Safety
+
+[REQUIREMENT]
+UID: AA-SYS-301
+STATUS: Draft
+ALLOCATION: System, Hoist and Drive, Control and Compute
+VERIFICATION_METHOD: Test
+TITLE: Vertical Acceleration and Jerk Limits
+STATEMENT: >>>
+During normal passenger operation, vertical acceleration shall not exceed 1.0 m/s² and vertical jerk shall not exceed 1.5 m/s³.
+<<<
+RATIONALE: >>>
+Prevents passenger discomfort and motion sickness during rapid multi-floor transits.
+<<<
+
+[REQUIREMENT]
+UID: AA-SYS-302
+STATUS: Draft
+ALLOCATION: System, Door and Safety
+VERIFICATION_METHOD: Inspection
+TITLE: Code Compliance and Emergency Braking
+STATEMENT: >>>
+The elevator system shall comply with ASME A17.1 / CSA B44 safety code requirements, including dual redundant mechanical emergency braking capable of arresting a 125% rated load within prescribed stopping distances.
+<<<
+RATIONALE: >>>
+Ensures passenger safety in the event of a primary braking system failure, meeting regulatory standards.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Performance and Dispatch
+
+[REQUIREMENT]
+UID: AA-SYS-001
+STATUS: Draft
+ALLOCATION: System, Hoist and Drive
+VERIFICATION_METHOD: Test
+TITLE: Rated Contract Speed
+STATEMENT: >>>
+The Adept Ascension elevator system shall achieve and maintain a rated contract speed of 3.5 m/s (±3%) under all load conditions from 0% to 100% of rated capacity.
+<<<
+RATIONALE: >>>
+Supports mid-to-high-rise commercial traffic targets up to 35 floors while maintaining predictable travel times.
+<<<
+
+[REQUIREMENT]
+UID: AA-SYS-002
+STATUS: Draft
+ALLOCATION: System, Control and Compute
+VERIFICATION_METHOD: Analysis
+TITLE: Up-Peak Handling Capacity
+STATEMENT: >>>
+An Adept Ascension group operating under destination dispatch shall achieve a minimum 5-minute up-peak handling capacity of 14% of the building population with a maximum waiting time NGT 120 seconds.
+<<<
+RATIONALE: >>>
+Flowdown from customer guidance on peak traffic performance and lobby congestion mitigation.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Payload Management
+
+[REQUIREMENT]
+UID: AA-SYS-501
+STATUS: Draft
+ALLOCATION: System, Control and Compute
+VERIFICATION_METHOD: Test
+TITLE: Cab Payload Measurement
+STATEMENT: >>>
+The Adept Ascension elevator system shall continuously measure cab payload from 0% to 150% of rated capacity with a measurement accuracy of ±2% of maximum capacity and latency of 500 ms.
+<<<
+RATIONALE: >>>
+Ensures accurate payload information for optimal elevator operation and passenger safety.
+<<<
+
+[REQUIREMENT]
+UID: AA-SYS-502
+STATUS: Draft
+ALLOCATION: System, Control and Compute
+VERIFICATION_METHOD: Test
+TITLE: Overload Response
+STATEMENT: >>>
+The Adept Ascension elevator system shall inhibit departure and maintain doors in an open position when cab payload exceeds 100% of the rated maximum and provide auditory indication to passengers that the payload must be reduced prior to further operation
+<<<
+RATIONALE: >>>
+Comply with regulations, prevent unsafe conditions, and alert passengers of overload
+<<<
+
+[REQUIREMENT]
+UID: AA-SYS-503
+STATUS: Draft
+ALLOCATION: System, Control and Compute, Door and Safety
+VERIFICATION_METHOD: Test
+TITLE: Dispatch Control Payload
+STATEMENT: >>>
+When the measured payload of any car equals or exceeds 80% of its rated load, the Adept Ascension elevator system shall exclude that car from receiving new passenger assignments in the destination dispatch scheduler within 1.0 s until measured payload falls below 80%.
+<<<
+RATIONALE: >>>
+Preserves personal space, prevents passenger door balking,  maintains a safety buffer against nuisance overload alarms during peak operations.
+<<<
+
+[[/SECTION]]

@@ -1,0 +1,136 @@
+[DOCUMENT]
+TITLE: Adept Ascension — Subsystem Requirements
+UID: DOC-AA-SUB
+VERSION: 0.1.0
+CLASSIFICATION: Phase 2 Baseline
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: SECTION
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: LEVEL
+    TYPE: String
+    REQUIRED: False
+  - TITLE: PREFIX
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+- TAG: TEXT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(Draft, In Review, Approved, Deprecated)
+    REQUIRED: True
+  - TITLE: ALLOCATION
+    TYPE: MultipleChoice(Hoist and Drive, Control and Compute, Door and Safety, Mechanical)
+    REQUIRED: True
+  - TITLE: VERIFICATION_METHOD
+    TYPE: SingleChoice(Test, Analysis, Inspection, Demonstration)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: RATIONALE
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+
+[[SECTION]]
+TITLE: Hoist and Drive Subsystem
+
+[REQUIREMENT]
+UID: AA-SUB-HD-001
+STATUS: Draft
+ALLOCATION: Hoist and Drive
+VERIFICATION_METHOD: Test
+TITLE: Gearless Traction Machine Continuous Power
+STATEMENT: >>>
+The permanent-magnet synchronous gearless traction machine shall deliver continuous rated shaft torque sufficient to hoist a 1,600 kg rated cab load at 3.5 m/s with a 50% counterweight ratio at a 60% duty cycle.
+<<<
+RATIONALE: >>>
+Provides required mechanical power and thermal margin to meet rated contract speed without motor overheating.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-001
+
+[REQUIREMENT]
+UID: AA-SUB-HD-002
+STATUS: Approved
+ALLOCATION: Hoist and Drive
+VERIFICATION_METHOD: Test
+TITLE: Regenerative Drive S-Curve Velocity Profiling
+STATEMENT: >>>
+The variable-frequency regenerative drive shall execute closed-loop S-curve velocity profiles with a closed-loop velocity tracking error less than 0.015 m/s across all load states.
+<<<
+RATIONALE: >>>
+Smooth velocity transitions directly govern cab jerk and acceleration perceived by passengers.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-001
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Motion and Control and Compute Subsystem
+
+[REQUIREMENT]
+UID: AA-SUB-CC-001
+STATUS: Draft
+ALLOCATION: Control and Compute
+VERIFICATION_METHOD: Test
+TITLE: Destination Dispatch Assignment Latency
+STATEMENT: >>>
+Upon receiving a passenger floor request from a lobby kiosk or badge reader, the group dispatch controller shall compute and display the assigned elevator car within 500 ms.
+<<<
+RATIONALE: >>>
+Minimizes lobby congestion and supports the 25-second average wait time target during peak traffic.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-002
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Door and Safety Subsystem
+
+[REQUIREMENT]
+UID: AA-SUB-DS-001
+STATUS: Draft
+ALLOCATION: Door and Safety
+VERIFICATION_METHOD: Demonstration
+TITLE: Safety Chain Interlock Loop Integrity
+STATEMENT: >>>
+The hardwired safety chain shall continuously monitor hoistway door locks, car gate switches, governor overspeed contacts, and terminal limit switches, removing drive power within 20 ms of any open fault.
+<<<
+RATIONALE: >>>
+Ensures fail-safe brake engagement independent of software state per ASME A17.1.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-302
+
+[[/SECTION]]

@@ -1,0 +1,9 @@
+# StrictDoc generated caches and HTML/PDF build outputs
+.strictdoc/
+build/
+output/
+
+# Python / Octave temporary artifacts
+__pycache__/
+*.pyc
+octave-workspace

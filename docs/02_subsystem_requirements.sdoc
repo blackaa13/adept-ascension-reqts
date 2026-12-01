@@ -100,6 +100,24 @@ RELATIONS:
 - TYPE: Parent
   VALUE: AA-SYS-304
 
+[REQUIREMENT]
+UID: AA-SUB-HD-003
+STATUS: Draft
+ALLOCATION: Hoist and Drive
+VERIFICATION_METHOD: Demonstration
+TITLE: Overload Interlock
+STATEMENT: >>>
+When the drive run-enable interlock has been opened, the Hoist and Drive subsystem shall engage the electromechanical brake within 250 ms and maintain engagement until the interlock is closed.
+<<<
+RATIONALE: >>>
+Ensures that the run-enable interlock prevents motion and potential unsafe conditions.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-302
+- TYPE: Parent
+  VALUE: AA-SYS-304
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -240,24 +258,6 @@ RELATIONS:
 
 [[SECTION]]
 TITLE: Door and Entrance Subsystem
-
-[REQUIREMENT]
-UID: AA-SUB-DS-001
-STATUS: Draft
-ALLOCATION: Door and Entrance
-VERIFICATION_METHOD: Demonstration
-TITLE: Overload Interlock
-STATEMENT: >>>
-When measured cab payload exceeds 100% of rated load while stopped at a landing in both sensor streams, the safety subsystem shall open the drive run-enable interlock and maintain electromechanical brake engagement until measured payload drops below 98% of rated load.
-<<<
-RATIONALE: >>>
-Provides a fail-safe departure inhibit with 2% hysteresis to prevent chatter if passengers shift weight near the 100% threshold.
-<<<
-RELATIONS:
-- TYPE: Parent
-  VALUE: AA-SYS-302
-- TYPE: Parent
-  VALUE: AA-SYS-304
 
 [[/SECTION]]
 

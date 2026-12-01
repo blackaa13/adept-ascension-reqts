@@ -70,7 +70,7 @@ ALLOCATION: System, Door and Entrance, Mechanical and Cab Enclosure, Hoist and D
 VERIFICATION_METHOD: Inspection
 TITLE: Elevator Safety, Accessibility, and Building Code Compliance
 STATEMENT: >>>
-The Adept Ascension elevator system shall meet, comply with, or exceed all applicable provisions of ASME A17.1, 
+The Adept Ascension elevator system shall comply with all applicable provisions of ASME A17.1, 
 International Building Code (IBC) Chapter 30, ADA / ICC A117.1 accessibility standards, 
 NFPA 70, NFPA 72, and ISO 8100-30 dimensional standards.
 <<<
@@ -90,7 +90,7 @@ ALLOCATION: System
 VERIFICATION_METHOD: Analysis
 TITLE: Elevator Cab Sizes
 STATEMENT: >>>
-The Adept Ascension system shall be designed to utilize cabs of standard passenger elevator dimensions. Cab sizes need not match for all cars in a group.
+The Adept Ascension system shall support heterogeneous cab sizes within a single group.
 <<<
 RATIONALE: >>>
 Commonality and compliance with standards, with flexibity for building-specific requirements.
@@ -127,9 +127,7 @@ ALLOCATION: System, Control and Compute
 VERIFICATION_METHOD: Test
 TITLE: Three-Car Architecture
 STATEMENT: >>>
-The Adept Ascension elevator system shall operate as a three-car inline group controlled 
-by a destination dispatch scheduling algorithm that assigns passengers to specific cars 
-prior to boarding based on entered destination floors across all landings.
+The Adept Ascension elevator system shall operate as a three-car inline group controlled by a destination dispatch scheduling algorithm that assigns passengers to specific cars prior to boarding based on entered destination floors at designated dispatch landings.
 <<<
 RATIONALE: >>>
 Minimizes overall elevator footprint while maintaining throughput and supporting peak traffic and safety standards
@@ -147,7 +145,7 @@ ALLOCATION: System, Hoist and Drive, Control and Compute
 VERIFICATION_METHOD: Test
 TITLE: Vertical Acceleration and Jerk Limits
 STATEMENT: >>>
-During normal passenger operation, vertical acceleration shall not exceed 1.0 m/s² and vertical jerk shall not exceed 1.5 m/s³.
+During normal passenger operation, vertical acceleration shall not exceed 1.0 m/s² and vertical jerk shall not exceed 1.3 m/s³.
 <<<
 RATIONALE: >>>
 Prevents passenger discomfort and motion sickness during rapid multi-floor transits.
@@ -156,11 +154,11 @@ Prevents passenger discomfort and motion sickness during rapid multi-floor trans
 [REQUIREMENT]
 UID: AA-SYS-302
 STATUS: Draft
-ALLOCATION: System, Door and Entrance
+ALLOCATION: System, Door and Entrance, Hoist and Drive
 VERIFICATION_METHOD: Inspection
 TITLE: Code Compliance and Emergency Braking
 STATEMENT: >>>
-The elevator system shall comply with ASME / CSA safety code requirements, including dual redundant mechanical emergency braking capable of arresting a 125% rated load within prescribed stopping distances.
+The elevator system shall comply with safety code requirements, including dual redundant mechanical emergency braking capable of arresting a 125% rated load within prescribed stopping distances.
 <<<
 RATIONALE: >>>
 Ensures passenger safety in the event of a primary braking system failure, meeting regulatory standards.
@@ -169,17 +167,65 @@ Ensures passenger safety in the event of a primary braking system failure, meeti
 [REQUIREMENT]
 UID: AA-SYS-303
 STATUS: Draft
-ALLOCATION: System
-VERIFICATION_METHOD: Inspection
+ALLOCATION: System, Door and Entrance, Control and Compute, Hoist and Drive, Mechanical and Cab Enclosure
+VERIFICATION_METHOD: Analysis
 TITLE: Cab Fault Detection
 STATEMENT: >>>
-STATEMENT:
-Upon detecting a single-cab drive or door fault, the system shall isolate the faulted car and 
-reassign all active destination calls to the remaining operational cars within 2 seconds without 
-interrupting group dispatch
+Upon detecting a single-cab drive or door fault, the system shall isolate the faulted car and reassign all active destination calls to the remaining operational cars within 2 seconds without interrupting group dispatch
 <<<
 RATIONALE: >>>
 Prevents continued operation in the presence of fault or potentially unsafe conditions.
+<<<
+VERIFICATION_CRITERIA: >>>
+Utilize fault injection simulations to show that the controller reassigns all active calls to the remaining cars within 2 seconds of fault detection.
+<<<
+VERIFICATION_ARTIFACT: >>>
+- Simulation Script: TBD
+- Baseline Output Plot: TBD
+<<<
+
+[REQUIREMENT]
+UID: AA-SYS-304
+STATUS: Draft
+ALLOCATION: System, Control and Compute, Door and Entrance, Hoist and Drive, Mechanical and Cab Enclosure
+VERIFICATION_METHOD: Inspection
+TITLE: Safety Critical Sensor Redundancy
+STATEMENT: >>>
+The Adept Ascension elevator system shall include redundant sensors with physical and electrical independence for all Class 1safety-critical data streams, which include: door position, door obstruction, cab position, cab speed, brake state, and cab payload.
+<<<
+RATIONALE: >>>
+Eliminates single points of failure in safety-critical reporting and enables failsafe operation.
+<<<
+VERIFICATION_CRITERIA: >>>
+Review of schematic and wiring diagrams to confirm redundant sensors are present for all safety-critical functions, 
+<<<
+
+[REQUIREMENT]
+UID: AA-SYS-305
+STATUS: Draft
+ALLOCATION: System, Control and Compute, Door and Entrance, Hoist and Drive
+VERIFICATION_METHOD: Test
+TITLE: Sensor Fault Detection and Failsafe Reaction
+STATEMENT: >>>
+Upon detecting out of range signals, loss of communication, short-circuit, or a mismatch of data streams of greater than 10% from redundant sensors for greater than 200ms, the system shall respond by: 
+logging the fault to database;
+For Class 1 (Safety Critical): 
+executing an emergency stop if both data streams of safety critical sensors exceed threshold values; 
+fail over to the valid sensor stream if only one data stream exceeds threshold values for safety critical sensors and continue travel to the next landing in the direction of travel, holding doors open, and removing the car from scheduling until both streams are restored;
+For Class 2 (Operational):
+continuing travel to the next landing and holding doors open and removing the car from scheduling;
+For Class 3 (Convenience and Comfort)
+maintaining dispatch operation for the remainder of the day, with an additional maintenance alert
+<<<
+RATIONALE: >>>
+Responds to safety critical sensor faults and prevents continued operation during a loss of critical sensor data, provides failsafe operation, prevents emergency stops when redundant streams are available, or if the fault is non-critical.
+<<<
+VERIFICATION_CRITERIA: >>>
+Utilize fault injection simulations to show that fault classes are properly detected and handled.
+<<<
+VERIFICATION_ARTIFACT: >>>
+- Simulation Script: TBD
+- Baseline Plots: TBD
 <<<
 
 [[/SECTION]]
@@ -207,7 +253,7 @@ ALLOCATION: System, Control and Compute
 VERIFICATION_METHOD: Analysis
 TITLE: Up-Peak Handling Capacity
 STATEMENT: >>>
-An Adept Ascension group operating under destination dispatch shall achieve a minimum 5-minute up-peak handling capacity of 14% of the building population with a maximum waiting time NGT 120 seconds.
+An Adept Ascension group operating under destination dispatch shall support a 95th percentile maximum lobby wait time not to exceed 120 seconds.
 <<<
 RATIONALE: >>>
 Flowdown from customer guidance on peak traffic performance and lobby congestion mitigation.
@@ -225,8 +271,7 @@ ALLOCATION: System, Control and Compute
 VERIFICATION_METHOD: Test
 TITLE: Cab Payload Measurement
 STATEMENT: >>>
-The Adept Ascension elevator system shall continuously measure cab payload from 0% to 150% of rated capacity with a measurement
- accuracy of ±2% of maximum capacity and latency of 500 ms.
+The Adept Ascension elevator system shall continuously measure cab payload from 0% to 150% of rated capacity with a measurement accuracy of ±2% of maximum capacity and maximum end-to-end latency not to exceed 500 ms.
 <<<
 RATIONALE: >>>
 Ensures accurate payload information for optimal elevator operation and passenger safety.
@@ -235,8 +280,8 @@ Ensures accurate payload information for optimal elevator operation and passenge
 [REQUIREMENT]
 UID: AA-SYS-502
 STATUS: Draft
-ALLOCATION: System, Control and Compute
-VERIFICATION_METHOD: Demonstration
+ALLOCATION: System, Control and Compute, Door and Entrance
+VERIFICATION_METHOD: Test
 TITLE: Overload Response and Lockout
 STATEMENT: >>>
 The Adept Ascension elevator system shall inhibit departure and maintain doors in an open position when cab payload exceeds 100% of the rated 
@@ -265,7 +310,7 @@ overload alarms during peak operations. Analysis shows peak traffic throughput i
 [REQUIREMENT]
 UID: AA-SYS-504
 STATUS: Draft
-ALLOCATION: System, Door and Entrance
+ALLOCATION: System, Mechanical and Cab Enclosure, Hoist and Drive
 VERIFICATION_METHOD: Analysis
 TITLE: Static Load Holding Capacity
 STATEMENT: >>>

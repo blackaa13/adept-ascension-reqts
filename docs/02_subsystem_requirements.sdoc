@@ -73,7 +73,7 @@ ALLOCATION: Hoist and Drive
 VERIFICATION_METHOD: Test
 TITLE: Gearless Traction Machine Continuous Power
 STATEMENT: >>>
-The permanent-magnet synchronous gearless traction machine shall deliver continuous rated shaft torque sufficient to hoist a 1,600 kg rated cab load at 3.5 m/s with a 50% counterweight ratio at a 60% duty cycle.
+The permanent-magnet synchronous gearless traction machine shall deliver continuous rated shaft torque sufficient to hoist a 1,600 kg rated cab load at 2.0 m/s with a 50% counterweight ratio at a 60% duty cycle.
 <<<
 RATIONALE: >>>
 Provides required mechanical power and thermal margin to meet rated contract speed without motor overheating.
@@ -87,7 +87,7 @@ UID: AA-SUB-HD-002
 STATUS: Approved
 ALLOCATION: Hoist and Drive
 VERIFICATION_METHOD: Test
-TITLE: Regenerative Drive S-Curve Velocity Profiling
+TITLE: Regenerative Drive Velocity Profiling
 STATEMENT: >>>
 The variable-frequency regenerative drive shall execute closed-loop S-curve velocity profiles with a closed-loop velocity tracking error less than 0.015 m/s across all load states.
 <<<
@@ -97,6 +97,8 @@ Smooth velocity transitions directly govern cab jerk and acceleration perceived 
 RELATIONS:
 - TYPE: Parent
   VALUE: AA-SYS-401
+- TYPE: Parent
+  VALUE: AA-SYS-304
 
 [[/SECTION]]
 
@@ -138,6 +140,25 @@ RELATIONS:
   VALUE: AA-SYS-501
 
 [REQUIREMENT]
+UID: AA-SUB-CC-003
+STATUS: Draft
+ALLOCATION: Control and Compute
+VERIFICATION_METHOD: Test
+TITLE: 80% Payload/Headcount Dispatch Exclusion
+STATEMENT: >>>
+The Control and Compute subsystem shall maintain a real-time committed passenger count per car based on active assignments and prevent new passengers from being scheduled within 500 ms when the reported payload is greater than or equal to 80% of the rated weight capacity or the passenger count reaches 80% of the plated occupancy limit, with eligibility restored when both values are reduced below the 80% threshold
+<<<
+RATIONALE: >>>
+Prevents reservations from being made for over-allocated cars, with margin against the 1.0 s system exclusion
+<<<
+VERIFICATION_CRITERIA: >>>
+HWIL test with pre-destined scenarios to test the exclusion limits and eligibility
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-503
+
+[REQUIREMENT]
 UID: AA-SUB-CC-004
 STATUS: Draft
 ALLOCATION: Control and Compute
@@ -156,6 +177,8 @@ Utilize fault injection simulations to show that faults are detected and reporte
 RELATIONS:
 - TYPE: Parent
   VALUE: AA-SYS-303
+- TYPE: Parent
+  VALUE: AA-SYS-305
 
 [REQUIREMENT]
 UID: AA-SUB-CC-005
@@ -164,17 +187,54 @@ ALLOCATION: Control and Compute
 VERIFICATION_METHOD: Analysis
 TITLE: Fault Response
 STATEMENT: >>>
-The Control and Compute subsystem shall respond to any non-critical fault condition by returning to the nearest floor, maintaining the current direction of travel, and inhibiting further motion and maintaining doors in an open position until the fault is cleared.
+The Control and Compute subsystem shall respond to any single stream Class 1 or Class 2 fault condition by returning to the nearest floor, maintaining the current direction of travel, and inhibiting further motion and maintaining doors in an open position until the fault is cleared; and shall command an emergency stop for dual-stream Class 1 Safety-Critical faults.
 <<<
 RATIONALE: >>>
-Provides accurate payload information to the controller with prevention measures against false readings.
+Provides safe and predictable behavior in the presence of non-emergency faults, allowing passengers to exit the cab safely.
 <<<
 VERIFICATION_CRITERIA: >>>
-Utilize fault injection simulations to show that the controller commands a stop at the next floor, testing both directions of travel
+Utilize fault injection simulations to show that the controller commands a stop at the next floor, testing both directions of travel, or that an emergency stop is commanded for dual Class 1 stream faults
 <<<
 RELATIONS:
 - TYPE: Parent
   VALUE: AA-SYS-303
+
+[REQUIREMENT]
+UID: AA-SUB-CC-006
+STATUS: Draft
+ALLOCATION: Control and Compute
+VERIFICATION_METHOD: Test
+TITLE: Overload Run-Enable and Door Lockout with Audio Report
+STATEMENT: >>>
+The Control and Compute subsystem shall lockout motion via the drive run-enable output, exclude future scheduling, command the Door and Entrance subsystem to hold the doors open, and activate auditory feedback to cab passengers within 250 ms of the reported payload exceeding 100% of rated capacity, and shall maintain the aforementioned states until the reported payload falls below 98% of rated capacity for at least 500 consecutive milliseconds.
+<<<
+RATIONALE: >>>
+Prevents overloaded cab operation and provides auditory feedback to passengers.
+<<<
+VERIFICATION_CRITERIA: >>>
+HWIL test with pre-defined scenarios to test the lockout and eligibility limits, and verify auditory feedback is activated within 250 ms of overload condition
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-502
+
+[REQUIREMENT]
+UID: AA-SUB-CC-007
+STATUS: Draft
+ALLOCATION: Control and Compute
+VERIFICATION_METHOD: Test
+TITLE: Class 1 Redundant Sensors and Cross-Check
+STATEMENT: >>>
+The Control and Compute subsystem shall sample each data stream of Class 1 safety critical sensors at no less than 100Hz and detect any single-stream fault or discrepancy within 50ms
+<<<
+RATIONALE: >>>
+Provides sufficient sampling to support safety critical reporting and stream cross-check
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-304
+- TYPE: Parent
+  VALUE: AA-SYS-305
 
 [[/SECTION]]
 
@@ -188,15 +248,16 @@ ALLOCATION: Door and Entrance
 VERIFICATION_METHOD: Demonstration
 TITLE: Overload Interlock
 STATEMENT: >>>
-The hardwired safety chain shall continuously monitor hoistway door locks, car gate switches, governor overspeed contacts, 
-and terminal limit switches, removing drive power within 20 ms of any open fault.
+When measured cab payload exceeds 100% of rated load while stopped at a landing in both sensor streams, the safety subsystem shall open the drive run-enable interlock and maintain electromechanical brake engagement until measured payload drops below 98% of rated load.
 <<<
 RATIONALE: >>>
-Ensures fail-safe brake engagement.
+Provides a fail-safe departure inhibit with 2% hysteresis to prevent chatter if passengers shift weight near the 100% threshold.
 <<<
 RELATIONS:
 - TYPE: Parent
   VALUE: AA-SYS-302
+- TYPE: Parent
+  VALUE: AA-SYS-304
 
 [[/SECTION]]
 
@@ -210,7 +271,7 @@ ALLOCATION: Mechanical and Cab Enclosure
 VERIFICATION_METHOD: Analysis
 TITLE: Cab Structural Safety Factor
 STATEMENT: >>>
-The structural frame shall sustain a static payload of 150% of rated capacity with a minimum safety factor of 6 without 
+The structural frame shall sustain a static payload of 150% of rated capacity with a minimum safety factor of 6 without
 permanent deformation or failure.
 <<<
 RATIONALE: >>>
@@ -219,5 +280,7 @@ Ensures structural integrity under static loading.
 RELATIONS:
 - TYPE: Parent
   VALUE: AA-SYS-302
+- TYPE: Parent
+  VALUE: AA-SYS-504
 
 [[/SECTION]]

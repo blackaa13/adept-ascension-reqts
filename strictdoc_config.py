@@ -19,7 +19,7 @@ def create_config() -> ProjectConfig:
             # "PROJECT_STATISTICS_SCREEN",
             # "TREE_MAP_SCREEN",
             # "REQIF",
-            # "HTML2PDF",
+            "HTML2PDF",
             # "DIFF",
         ],
         include_doc_paths=[
@@ -28,4 +28,6 @@ def create_config() -> ProjectConfig:
         include_source_paths=[
             "/src/**",
         ],
+        chromedriver="/usr/bin/chromedriver",
+        html2pdf_disable_ssl_check=True
     )

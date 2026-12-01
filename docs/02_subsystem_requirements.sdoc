@@ -39,7 +39,7 @@ ELEMENTS:
     TYPE: SingleChoice(Draft, In Review, Approved, Deprecated)
     REQUIRED: True
   - TITLE: ALLOCATION
-    TYPE: MultipleChoice(Hoist and Drive, Control and Compute, Door and Safety, Mechanical)
+    TYPE: MultipleChoice(Hoist and Drive, Control and Compute, Door and Entrance, Mechanical and Cab Enclosure)
     REQUIRED: True
   - TITLE: VERIFICATION_METHOD
     TYPE: SingleChoice(Test, Analysis, Inspection, Demonstration)
@@ -53,8 +53,15 @@ ELEMENTS:
   - TITLE: RATIONALE
     TYPE: String
     REQUIRED: False
+  - TITLE: VERIFICATION_CRITERIA
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERIFICATION_ARTIFACT
+    TYPE: String
+    REQUIRED: False
   RELATIONS:
   - TYPE: Parent
+  - TYPE: Child
 
 [[SECTION]]
 TITLE: Hoist and Drive Subsystem
@@ -73,7 +80,7 @@ Provides required mechanical power and thermal margin to meet rated contract spe
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: AA-SYS-001
+  VALUE: AA-SYS-401
 
 [REQUIREMENT]
 UID: AA-SUB-HD-002
@@ -89,12 +96,12 @@ Smooth velocity transitions directly govern cab jerk and acceleration perceived 
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: AA-SYS-001
+  VALUE: AA-SYS-401
 
 [[/SECTION]]
 
 [[SECTION]]
-TITLE: Motion and Control and Compute Subsystem
+TITLE: Control and Compute Subsystem
 
 [REQUIREMENT]
 UID: AA-SUB-CC-001
@@ -103,31 +110,111 @@ ALLOCATION: Control and Compute
 VERIFICATION_METHOD: Test
 TITLE: Destination Dispatch Assignment Latency
 STATEMENT: >>>
-Upon receiving a passenger floor request from a lobby kiosk or badge reader, the group dispatch controller shall compute and display the assigned elevator car within 500 ms.
+Upon receiving a passenger floor request from a kiosk or badge reader, 
+the controller shall compute and display the assigned elevator car within 500 ms.
 <<<
 RATIONALE: >>>
 Minimizes lobby congestion and supports the 25-second average wait time target during peak traffic.
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: AA-SYS-002
+  VALUE: AA-SYS-402
+
+[REQUIREMENT]
+UID: AA-SUB-CC-002
+STATUS: Draft
+ALLOCATION: Control and Compute
+VERIFICATION_METHOD: Test
+TITLE: Payload Sensing
+STATEMENT: >>>
+The Control and Compute subsystem shall sense and report the payload of
+each cab at a minimum rate of 10 Hz and apply a filter to reduce noise and reject vibrations and harmonics
+<<<
+RATIONALE: >>>
+Provides accurate payload information to the controller with prevention measures against false readings.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-501
+
+[REQUIREMENT]
+UID: AA-SUB-CC-004
+STATUS: Draft
+ALLOCATION: Control and Compute
+VERIFICATION_METHOD: Analysis
+TITLE: In-Motion Fault Detection and Reporting
+STATEMENT: >>>
+The Control and Compute subsystem shall sense and report any in-motion fault condition within 100 ms of occurrence,
+including but not limited to: overspeed, underspeed, door obstruction, and overload.
+<<<
+RATIONALE: >>>
+Prevents continued operation in the presence of fault conditions.
+<<<
+VERIFICATION_CRITERIA: >>>
+Utilize fault injection simulations to show that faults are detected and reported within the required time
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-303
+
+[REQUIREMENT]
+UID: AA-SUB-CC-005
+STATUS: Draft
+ALLOCATION: Control and Compute
+VERIFICATION_METHOD: Analysis
+TITLE: Fault Response
+STATEMENT: >>>
+The Control and Compute subsystem shall respond to any non-critical fault condition by returning to the nearest floor, maintaining the current direction of travel, and inhibiting further motion and maintaining doors in an open position until the fault is cleared.
+<<<
+RATIONALE: >>>
+Provides accurate payload information to the controller with prevention measures against false readings.
+<<<
+VERIFICATION_CRITERIA: >>>
+Utilize fault injection simulations to show that the controller commands a stop at the next floor, testing both directions of travel
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-303
 
 [[/SECTION]]
 
 [[SECTION]]
-TITLE: Door and Safety Subsystem
+TITLE: Door and Entrance Subsystem
 
 [REQUIREMENT]
 UID: AA-SUB-DS-001
 STATUS: Draft
-ALLOCATION: Door and Safety
+ALLOCATION: Door and Entrance
 VERIFICATION_METHOD: Demonstration
-TITLE: Safety Chain Interlock Loop Integrity
+TITLE: Overload Interlock
 STATEMENT: >>>
-The hardwired safety chain shall continuously monitor hoistway door locks, car gate switches, governor overspeed contacts, and terminal limit switches, removing drive power within 20 ms of any open fault.
+The hardwired safety chain shall continuously monitor hoistway door locks, car gate switches, governor overspeed contacts, 
+and terminal limit switches, removing drive power within 20 ms of any open fault.
 <<<
 RATIONALE: >>>
-Ensures fail-safe brake engagement independent of software state per ASME A17.1.
+Ensures fail-safe brake engagement.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: AA-SYS-302
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Mechanical and Cab Enclosure Subsystem
+
+[REQUIREMENT]
+UID: AA-SUB-ME-001
+STATUS: Draft
+ALLOCATION: Mechanical and Cab Enclosure
+VERIFICATION_METHOD: Analysis
+TITLE: Cab Structural Safety Factor
+STATEMENT: >>>
+The structural frame shall sustain a static payload of 150% of rated capacity with a minimum safety factor of 6 without 
+permanent deformation or failure.
+<<<
+RATIONALE: >>>
+Ensures structural integrity under static loading.
 <<<
 RELATIONS:
 - TYPE: Parent

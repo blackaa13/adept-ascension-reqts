@@ -39,7 +39,7 @@ ELEMENTS:
     TYPE: SingleChoice(Draft, In Review, Approved, Deprecated)
     REQUIRED: True
   - TITLE: ALLOCATION
-    TYPE: MultipleChoice(Traction Machine Assembly, Drive Inverter Assembly, Car Door Operator Assembly, Cab Enclosure Assembly)
+    TYPE: MultipleChoice(Traction Machine Assembly, Drive Inverter Assembly, Car Door Operator Assembly, Cab Enclosure Assembly, Cab Payload Sensor Module, Dispatch and Control Firmware, Safety Chain Assembly)
     REQUIRED: True
   - TITLE: VERIFICATION_METHOD
     TYPE: SingleChoice(Test, Analysis, Inspection, Demonstration)
@@ -53,8 +53,88 @@ ELEMENTS:
   - TITLE: RATIONALE
     TYPE: String
     REQUIRED: False
+  - TITLE: VERIFICATION_CRITERIA
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERIFICATION_ARTIFACT
+    TYPE: String
+    REQUIRED: False
   RELATIONS:
   - TYPE: Parent
+
+[[SECTION]]
+TITLE: Cab Payload Sensor Module
+
+[REQUIREMENT]
+UID: AA-ASY-PL-001
+STATUS: Draft
+ALLOCATION: Cab Payload Sensor Module
+VERIFICATION_METHOD: Test
+TITLE: Sensor Resolution, Linearity, and Drift
+STATEMENT: >>>
+The cab payload sensor module shall provide a resolution of at least 100 g, demonstrate linearity within ±1% of full scale, and exhibit drift of no greater than 0.5% over a 24-hour period.
+<<<
+RATIONALE: >>>
+Defines sensor performance within system accuracy limits, mechanical tolerances, and fluctuations over time and temperature.
+<<<
+VERIFICATION_CRITERIA: >>>
+Calibrated measurements from 0% to 150% of rated payload, with linear regression analysis and 24-hour stability test.
+<<<
+
+[REQUIREMENT]
+UID: AA-ASY-PL-002
+STATUS: Draft
+ALLOCATION: Cab Payload Sensor Module
+VERIFICATION_METHOD: Analysis
+TITLE: Sensor Environmental Robustness
+STATEMENT: >>>
+The cab payload sensor module shall maintain performance specifications across the operating temperature range of -20 °C to 60 °C, 
+with relative humidity from 10% to 90%, and under vibration conditions of up to 5 g RMS in the frequency range of 10 Hz to 500 Hz.
+<<<
+RATIONALE: >>>
+Defines sensor performance under environmental conditions expected in the elevator hoistway
+<<<
+VERIFICATION_CRITERIA: >>>
+Calibrated measurements from 0% to 150% of rated payload, with linear regression analysis and 24-hour stability test.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Dispatch and Control Firmware
+
+[REQUIREMENT]
+UID: AA-ASY-DCFW-001
+STATUS: Draft
+ALLOCATION: Dispatch and Control Firmware
+VERIFICATION_METHOD: Test
+TITLE: Committed Headcount and Measured Weight Dual-Gate Logic
+STATEMENT: >>>
+The Dispatch and Control Firmware shall increment a car's committed passenger count by 1 upon assigning a lobby kiosk request, 
+decrement the count upon arrival at the passenger's destination floor, 
+and mark the car ineligible for new assignments within 50 ms whenever either 
+(a) filtered payload >= 80.0% of rated load or (b) committed count >= 14 (Car 1) or >= 11 (Cars 2 and 3).
+<<<
+RATIONALE: >>>
+Prevents race conditions where multiple kiosk users are assigned to the same car during the 5–10 second walk from the lobby kiosk to the hoistway entrance.
+<<<
+
+[REQUIREMENT]
+UID: AA-ASY-DCFW-002
+STATUS: Draft
+ALLOCATION: Dispatch and Control Firmware
+VERIFICATION_METHOD: Test
+TITLE: Overload Hysteresis State Machine and Run-Enable Output
+STATEMENT: >>>
+When the filtered payload sample exceeds 100.0% of rated load while the car is stationary within a landing door zone, 
+the Dispatch and Control Firmware shall de-energize the safety-relay run-enable output within 100 ms and maintain 
+the lockout state until filtered payload remains below 98.0% of rated load for at least 500 consecutive milliseconds.
+<<<
+RATIONALE: >>>
+The 2.0% hysteresis band and 500 ms debounce timer prevent relay chatter when passengers shift weight near the 100% threshold.
+<<<
+
+[[/SECTION]]
 
 [[SECTION]]
 TITLE: Traction Machine and Brake Assembly
@@ -133,7 +213,7 @@ Protects passengers from impact injury while maintaining fast door dwell times f
 <<<
 RELATIONS:
 - TYPE: Parent
-  VALUE: AA-SYS-002
+  VALUE: AA-SYS-402
 - TYPE: Parent
   VALUE: AA-SYS-302
 
